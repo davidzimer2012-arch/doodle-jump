@@ -5,9 +5,9 @@ public class platform : MonoBehaviour
     [Header("Variables:")]
     [Range(5f, 20f)]
     [SerializeField]
-    private float jumpForce = 10f;
+    protected float jumpForce = 10f;
 
-    private void OnCollisionEnter2D(Collision2D col)
+    protected virtual void OnCollisionEnter2D(Collision2D col)
     {
         if(col.relativeVelocity.y < 0.0f)
         {
@@ -15,15 +15,6 @@ public class platform : MonoBehaviour
             {
                 rb.linearVelocityY = jumpForce;
             }
-        }
-    }
-
-    private void OnBecameInvisible()
-    {
-        if (Camera.main == null) return;
-        if (transform.position.y < Camera.main.transform.position.y - 5)
-        {
-            Destroy(gameObject);
         }
     }
 }
