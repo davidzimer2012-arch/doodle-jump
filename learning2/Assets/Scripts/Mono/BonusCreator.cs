@@ -10,13 +10,13 @@ public class BonusCreator : MonoBehaviour
     private float bonusOffsetY = 0.8f;
 
     [SerializeField]
-    private GameObject[] bonusPrefabs;
+    private BonusData[] bonusPrefabs;
     public void TrySpawn(Transform parentPlatform)
     {
         if (Random.value > bonusSpawnChance) return;
 
         var bonusPos = parentPlatform.position + Vector3.up * bonusOffsetY;
-        var bonus = Instantiate(bonusPrefabs[0], bonusPos, Quaternion.identity);
+        var bonus = Instantiate(bonusPrefabs[0].GetPrefab(), bonusPos, Quaternion.identity);
         bonus.transform.SetParent(parentPlatform);
     }
 }
